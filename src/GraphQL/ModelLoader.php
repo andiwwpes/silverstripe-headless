@@ -77,6 +77,7 @@ class ModelLoader implements SchemaUpdater
                         'type' => "[$interfaceName!]!",
                         'property' => 'Children',
                     ]);
+                    
                     $model->addField('navParent', [
                         'type' => $interfaceName,
                         'property' => 'Parent',
@@ -86,20 +87,20 @@ class ModelLoader implements SchemaUpdater
                         $field->addResolverAfterware([static::class, 'ensurePage']);
                     });
 
-                    $model->addField('metaObject', [
-                        'type' => 'String',
-                        'resolver' => [Injector::inst()->get(CustomResolver::class)::class, 'resolveMetaObject']
-                    ]); 
+                    // $model->addField('metaObject', [
+                    //     'type' => 'String',
+                    //     'resolver' => [Injector::inst()->get(CustomResolver::class)::class, 'resolveMetaObject']
+                    // ]); 
 
-                    $model->addField('basePageData', [
-                        'type' => 'String',
-                        'resolver' => [Injector::inst()->get(CustomResolver::class)::class, 'resolveBasePageData']
-                    ]); 
+                    // $model->addField('basePageData', [
+                    //     'type' => 'String',
+                    //     'resolver' => [Injector::inst()->get(CustomResolver::class)::class, 'resolveBasePageData']
+                    // ]); 
                     
-                    $model->addField('navigationData', [
-                        'type' => 'String',
-                        'resolver' => [Injector::inst()->get(CustomResolver::class)::class, 'resolveNavigationData']
-                    ]); 
+                    // $model->addField('navigationData', [
+                    //     'type' => 'String',
+                    //     'resolver' => [Injector::inst()->get(CustomResolver::class)::class, 'resolveNavigationData']
+                    // ]); 
                 }
 
                 // extra field that can be use for adding extra data to data object, 
