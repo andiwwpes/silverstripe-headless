@@ -89,13 +89,13 @@ class ChangeTracker
     {
         $className = $dataObject->ClassName;
 
-        foreach (static::config()->get('excluded_namespaces') as $namespace) {
+        foreach ((array) static::config()->get('excluded_namespaces') as $namespace) {
             if (str_starts_with($className, $namespace)) {
                 return false;
             }
         }
 
-        foreach (static::config()->get('excluded_classes') as $class) {
+        foreach ((array) static::config()->get('excluded_classes') as $class) {
             if (is_a($dataObject, $class)) {
                 return false;
             }
