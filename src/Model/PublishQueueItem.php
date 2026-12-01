@@ -29,7 +29,13 @@ class PublishQueueItem extends DataObject
     private static $indexes = [
         'Type' => true,
         'Stage' => true,
-        'ObjectHash' => true,
+        // The tracker deletes by ObjectHash + Stage on every write. The
+        // composite index covers that lookup and the ObjectHash prefix, so the
+        // previous single-column ObjectHash index is redundant.
+        'ObjectHashStage' => [
+            'type' => 'index',
+            'columns' => ['ObjectHash', 'Stage'],
+        ],
     ];
 
     /**

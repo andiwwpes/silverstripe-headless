@@ -3,7 +3,6 @@
 
 namespace SilverStripe\Headless\Extensions;
 
-use SilverStripe\Headless\GraphQL\ModelLoader;
 use SilverStripe\Headless\Services\ChangeTracker;
 use SilverStripe\ORM\DataExtension;
 use SilverStripe\ORM\DataObject;
@@ -26,7 +25,7 @@ class DataObjectChangeTrackerExtension extends DataExtension
      */
     public function onAfterWrite()
     {
-        if (!ModelLoader::includes($this->owner)) {
+        if (!ChangeTracker::tracks($this->owner)) {
             return;
         }
 
@@ -43,7 +42,7 @@ class DataObjectChangeTrackerExtension extends DataExtension
      */
     public function onAfterDelete()
     {
-        if (!ModelLoader::includes($this->owner)) {
+        if (!ChangeTracker::tracks($this->owner)) {
             return;
         }
 
@@ -60,7 +59,7 @@ class DataObjectChangeTrackerExtension extends DataExtension
      */
     public function onAfterPublish()
     {
-        if (!ModelLoader::includes($this->owner)) {
+        if (!ChangeTracker::tracks($this->owner)) {
             return;
         }
 
@@ -76,7 +75,7 @@ class DataObjectChangeTrackerExtension extends DataExtension
      */
     public function onAfterUnpublish()
     {
-        if (!ModelLoader::includes($this->owner)) {
+        if (!ChangeTracker::tracks($this->owner)) {
             return;
         }
 
@@ -92,7 +91,7 @@ class DataObjectChangeTrackerExtension extends DataExtension
      */
     public function onAfterArchive()
     {
-        if (!ModelLoader::includes($this->owner)) {
+        if (!ChangeTracker::tracks($this->owner)) {
             return;
         }
 
@@ -127,7 +126,6 @@ class DataObjectChangeTrackerExtension extends DataExtension
             );
         };
 
-        $list->addCallbacks()->add($callback);
         $list->addCallbacks()->add($callback);
     }
 
