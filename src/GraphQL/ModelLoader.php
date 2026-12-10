@@ -37,6 +37,18 @@ class ModelLoader implements SchemaUpdater
     private static $excluded_dataobjects = [];
 
     /**
+     * @config
+     * @var bool
+     */
+    private static $enable_breadcrumbs = true;
+
+    /**
+     * @config
+     * @var bool
+     */
+    private static $enable_extra_data = true;
+
+    /**
      * @var array|null
      */
     private static $_cachedIncludedClasses;
@@ -60,13 +72,15 @@ class ModelLoader implements SchemaUpdater
                 if ($sng instanceof SiteTree) {
                     $modelName = $schema->getConfig()->getTypeNameForClass('Page');
                     $interfaceName = InterfaceBuilder::interfaceName($modelName, $schema->getConfig());
-                    $model->addField('breadcrumbs', [
-                        'type' => "[{$interfaceName}!]!",
-                        'property' => 'NavigationPath',
-                        'plugins' => [
-                            'paginateList' => false,
-                        ]
-                    ]);
+                    if (static::config()->get('enable_breadcrumbs')) {
+                        $model->addField('breadcrumbs', [
+                            'type' => "[{$interfaceName}!]!",
+                            'property' => 'NavigationPath',
+                            'plugins' => [
+                                'paginateList' => false,
+                            ]
+                        ]);
+                    }
 
                     $model->addField('children', "[$interfaceName!]!");
                     
@@ -105,10 +119,12 @@ class ModelLoader implements SchemaUpdater
 
                 // extra field that can be use for adding extra data to data object, 
                 // for example elemental data object
-                $model->addField('extraData', [
-                    'type' => 'String',
-                    'resolver' => [Injector::inst()->get(CustomResolver::class)::class, 'resolveExtraData']
-                ]); 
+                if (static::config()->get('enable_extra_data')) {
+                    $model->addField('extraData', [
+                        'type' => 'String',
+                        'resolver' => [Injector::inst()->get(CustomResolver::class)::class, 'resolveExtraData']
+                    ]);
+                }
 
                 if ($sng instanceof File) {
                     $model->addField('absoluteLink', 'String');

@@ -57,6 +57,7 @@ class ChangeTracker
         'SilverStripe\\Security\\',
         'SilverStripe\\SessionManager\\',
         'SilverStripe\\Headless\\Model\\',
+        'SilverStripe\\NextJS\\Model\\',
         'Sminnee\\ApiKey\\',
     ];
 
